@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission Checklist</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            color: #1a1a2e;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 660px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.25rem;
+            animation: slideDown 0.5s ease both;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1.5rem;
+            animation: slideDown 0.6s ease both;
+        }
+
+        .warning {
+            background: #fff8e1;
+            border: 1.5px solid #ffc107;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            font-size: 0.88rem;
+            color: #7a5800;
+            margin-bottom: 1.5rem;
+            animation: slideDown 0.7s ease both;
+        }
+
+        /* Progress */
+        .progress-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1.1rem 1.3rem;
+            margin-bottom: 1.4rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+            animation: slideDown 0.8s ease both;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .progress-track {
+            background: #e8e8e8;
+            border-radius: 99px;
+            height: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #2196F3, #9C27B0);
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s ease;
+        }
+
+        .progress-fill.done {
+            background: linear-gradient(90deg, #43a047, #66bb6a);
+        }
+
+        .progress-msg {
+            margin-top: 0.45rem;
+            font-size: 0.82rem;
+            color: #43a047;
+            font-weight: 600;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.4s ease;
+            opacity: 0;
+        }
+
+        .progress-msg.show {
+            max-height: 40px;
+            opacity: 1;
+        }
+
+        /* Sections */
+        .section {
+            background: #fff;
+            border-radius: 12px;
+            margin-bottom: 1.2rem;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+            animation: slideUp 0.5s ease both;
+        }
+
+        .section:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .section:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .section:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .section-header {
+            padding: 0.8rem 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1.5px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .badge-compulsory {
+            background: #d32f2f;
+            color: #fff;
+            font-size: 0.6rem;
+            padding: 2px 7px;
+            border-radius: 99px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .section-count {
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        /* Items */
+        .item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.9rem;
+            padding: 0.75rem 1.2rem;
+            cursor: pointer;
+            border-bottom: 1px solid #f4f4f4;
+            transition: background 0.2s, transform 0.15s;
+            user-select: none;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+        }
+
+        .item:hover {
+            background: #fafafa;
+            transform: translateX(3px);
+        }
+
+        .item.checked {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .checkbox {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            border: 2px solid #ccc;
+            background: #fff;
+            flex-shrink: 0;
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .item:hover .checkbox {
+            border-color: #aaa;
+            transform: scale(1.08);
+        }
+
+        .item.checked .checkbox {
+            border-color: currentColor;
+            background: currentColor;
+            transform: scale(1.15);
+            animation: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .checkbox svg {
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .item.checked .checkbox svg {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .item-label {
+            font-weight: 600;
+            font-size: 0.93rem;
+            margin-bottom: 0.15rem;
+            transition: color 0.25s, text-decoration 0.25s;
+        }
+
+        .item.checked .item-label {
+            text-decoration: line-through;
+            color: #aaa;
+        }
+
+        .item-desc {
+            font-size: 0.8rem;
+            color: #777;
+            line-height: 1.45;
+            transition: color 0.25s;
+        }
+
+        .item.checked .item-desc {
+            color: #bbb;
+        }
+
+        .req {
+            color: #d32f2f;
+            margin-left: 3px;
+            font-size: 0.8rem;
+        }
+
+        /* Tip */
+        .tip-btn {
+            margin-top: 0.35rem;
+            background: none;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-size: 0.73rem;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            transition: background 0.15s, transform 0.15s;
+        }
+
+        .tip-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+            transform: scale(1.05);
+        }
+
+        .tip-box {
+            max-height: 0;
+            overflow: hidden;
+            margin: 0 1.2rem 0 3.4rem;
+            border-left: 3px solid #ccc;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.8rem;
+            color: #555;
+            background: #f9f9f9;
+            transition: max-height 0.35s ease, padding 0.3s ease, margin-bottom 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .tip-box.open {
+            max-height: 80px;
+            padding: 0.5rem 0.75rem;
+            margin-bottom: 0.6rem;
+            opacity: 1;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.78rem;
+            color: #bbb;
+            margin-top: 0.5rem;
+            animation: fadeIn 1.2s ease both;
+        }
+
+        /* Keyframes */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.3);
+            }
+
+            100% {
+                transform: scale(1.15);
+            }
+        }
+
+        /* Confetti canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Complete overlay banner */
+        .complete-banner {
+            position: fixed;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #43a047, #66bb6a);
+            color: #fff;
+            padding: 0.8rem 2rem;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 6px 24px rgba(67, 160, 71, 0.4);
+            transition: top 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 10000;
+            white-space: nowrap;
+        }
+
+        .complete-banner.show {
+            top: 1.5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+    <div class="complete-banner" id="banner">🎉 All done — ready to submit!</div>
+
+    <div class="container">
+        <h1>Submission Checklist</h1>
+        <p class="subtitle">Back-End API Assignment</p>
+
+        <div class="warning">
+            <strong>⚠️ Compulsory elements:</strong> Source code files and the video recording are both required.
+            Without either, the submission <em>cannot be marked.</em>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-card">
+            <div class="progress-top">
+                <span id="status-msg">📋 Let's get going</span>
+                <span id="count-label">0 / 11</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-msg" id="progress-msg">✅ All items checked — good luck!</div>
+        </div>
+
+        <!-- Section 1 -->
+        <div class="section">
+            <div class="section-header" style="background:#e8f4fd;">
+                <span class="section-title">📦 Main ZIP File</span>
+                <span class="section-count" style="color:#2196F3;" id="count-s1">0/2</span>
+            </div>
+
+            <div class="item" onclick="toggle(this,'s1')" style="--accent:#2196F3">
+                <div class="checkbox" style="color:#2196F3">
+                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none">
+                        <path d="M1 4.5l3 3L11 1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="item-label">Back-end API code ZIP <span class="req">*</span></div>
+                    <div class="item-desc">A ZIP file containing all code files for the back-end API</div>
+                </div>
+            </div>
+
+            <div class="item" onclick="toggle(this,'s1')" style="--accent:#2196F3">
+                <div class="checkbox" style="color:#2196F3">
+                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none">
+                        <path d="M1 4.5l3 3L11 1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="item-label">MongoDB collections ZIP <span class="req">*</span></div>
+                    <div class="item-desc">A ZIP containing one JSON file per MongoDB collection, generated using
+                        mongoexport</div>
+                    <button class="tip-btn" style="color:#2196F3;" onclick="toggleTip(event,this)">▼ Show tip</button>
+                </div>
+            </div>
+            <div class="tip-box" style="border-color:#2196F3;background:#e8f4fd66;">
+                💡 Run: <code>mongoexport --db &lt;dbname&gt; --collection &lt;name&gt; --out &lt;name&gt;.json</code>
+                for each collection
+            </div>
+        </div>
+
+        <!-- Section 2 -->
+        <div class="section">
+            <div class="section-header" style="background:#fef6e8;">
+                <span class="section-title">📄 PDF Files</span>
+                <span class="section-count" style="color:#FF9800;" id="count-s2">0/5</span>
+            </div>
+
+            <div class="item" onclick="toggle(this,'s2')" style="--accent:#FF9800">
+                <div class="checkbox" style="color:#FF9800">
+                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none">
+                        <path d="M1 4.5l3 3L11 1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="item-label">Complete code listing PDF <span class="req">*</span></div>
+                    <div class="item-desc">PDF containing the full back-end API source code</div>
+                </div>
+            </div>
+
+            <div class="item" onclick="toggle(this,'s2')" style="--accent:#FF9800">
+                <div class="checkbox" style="color:#FF9800">
+                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none">
+                        <path d="M1 4.5l3 3L11 1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="item-label">API endpoints summary PDF <span class="req">*</span></div>
+                    <div class="item-desc">PDF summarising all available API endpoints</div>
+                </div>
+            </div>
+
+            <div class="item" onclick="toggle(this,'s2')" style="--accent:#FF9800">
+                <div class="checkbox" style="color:#FF9800">
+                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none">
+                        <path d="M1 4.5l3 3L11 1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="item-label">Postman test results PDF <span class="req">*</span></div>
+                    <div class="item-desc">Printout of automated Postman collection test run results</div>
+                </div>
+            </div>
+
+            <div class="item" onclick="toggle(this,'s2')" style="--accent:#FF9800">
+                <div class="checkbox" style="color:#FF9800">
+                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none">
+                        <path d="M1 4.5l3 3L11 1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="item-label">Postman API documentation PDF <span class="req">*</span></div>
+                    <div class="item-desc">Printout of the API documentation generated through Postman</div>
+                </div>
+            </div>
+
+            <div class="item" onclick="toggle(this,'s2')" style="--accent:#FF9800">
+                <div class="checkbox" style="color:#FF9800">
+                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none">
+                        <path d="M1 4.5l3 3L11 1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="item-label">Self-evaluation sheet PDF <span class="req">*</span></div>
+                    <div class="item-desc">Completed self-evaluation from the Assignment Brief template</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3 -->
+        <div class="section">
+            <div class="section-header" style="background:#f3e8fd;">
+                <span class="section-title">🎥 Video Submission <span class="badge-compulsory">Compulsory</span></span>
+                <span class="section-count" style="color:#9C27B0;" id="count-s3">0/4</span>
+            </div>
+
+            <div class="item" onclick="toggle(this,'s3')" style="--accent:#9C27B0">
+                <div class="checkbox" style="color:#9C27B0">
+                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none">
+                        <path d="M1 4.5l3 3L11 1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="item-label">Intro: application area &amp; dataset <span class="req">*</span></div>
+                    <div class="item-desc">Briefly introduce your application area and the dataset used</div>
+                </div>
+            </div>
+
+            <div class="item" onclick="toggle(this,'s3')" style="--accent:#9C27B0">
+                <div class="checkbox" style="color:#9C27B0">
+                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none">
+                        <path d="M1 4.5l3 3L11 1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="item-label">Postman demo <span class="req">*</span></div>
+                    <div class="item-desc">Demonstrate your API in use with Postman</div>
+                </div>
+            </div>
+
+            <div class="item" onclick="toggle(this,'s3')" style="--accent:#9C27B0">
+                <div class="checkbox" style="color:#9C27B0">
+                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none">
+                        <path d="M1 4.5l3 3L11 1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="item-label">Code walkthrough <span class="req">*</span></div>
+                    <div class="item-desc">Walk through your code explaining key parts</div>
+                </div>
+            </div>
+
+            <div class="item" onclick="toggle(this,'s3')" style="--accent:#9C27B0">
+                <div class="checkbox" style="color:#9C27B0">
+                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none">
+                        <path d="M1 4.5l3 3L11 1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="item-label">Under 5 minutes <span class="req">*</span></div>
+                    <div class="item-desc">Maximum video length is 5 minutes</div>
+                    <button class="tip-btn" style="color:#9C27B0;" onclick="toggleTip(event,this)">▼ Show tip</button>
+                </div>
+            </div>
+            <div class="tip-box" style="border-color:#9C27B0;background:#f3e8fd66;">
+                ⏱️ Plan your recording — 5 minutes goes fast! Do a quick run-through before the final take.
+            </div>
+        </div>
+
+        <p class="footer">* Required &nbsp;·&nbsp; Click any item to mark it complete</p>
+    </div>
+
+    <script>
+        const totals = { s1: 2, s2: 5, s3: 4 };
+        const counts = { s1: 0, s2: 0, s3: 0 };
+        const TOTAL = 11;
+        let confettiFired = false;
+
+        const statusMessages = [
+            [0, "📋 Let's get going"],
+            [20, "🔨 Getting started"],
+            [45, "⚡ Good progress"],
+            [75, "💪 Almost there!"],
+            [100, "🎉 Ready to submit!"]
+        ];
+
+        function toggle(el, section) {
+            const wasChecked = el.classList.contains('checked');
+            el.classList.toggle('checked');
+            counts[section] += wasChecked ? -1 : 1;
+            document.getElementById('count-' + section).textContent =
+                counts[section] + '/' + totals[section];
+            updateProgress();
+        }
+
+        function toggleTip(e, btn) {
+            e.stopPropagation();
+            const tipBox = btn.closest('.item').nextElementSibling;
+            const open = tipBox.classList.toggle('open');
+            btn.textContent = open ? '▲ Hide tip' : '▼ Show tip';
+        }
+
+        function updateProgress() {
+            const done = counts.s1 + counts.s2 + counts.s3;
+            const pct = Math.round((done / TOTAL) * 100);
+
+            document.getElementById('count-label').textContent = done + ' / ' + TOTAL;
+
+            const fill = document.getElementById('progress-fill');
+            fill.style.width = pct + '%';
+            fill.className = 'progress-fill' + (pct === 100 ? ' done' : '');
+
+            const msg = statusMessages.slice().reverse().find(([t]) => pct >= t);
+            document.getElementById('status-msg').textContent = msg[1];
+
+            const doneMsg = document.getElementById('progress-msg');
+            doneMsg.classList.toggle('show', pct === 100);
+
+            if (pct === 100 && !confettiFired) {
+                confettiFired = true;
+                showBanner();
+                launchConfetti();
+            }
+            if (pct < 100) confettiFired = false;
+        }
+
+        /* ── Banner ── */
+        function showBanner() {
+            const b = document.getElementById('banner');
+            b.classList.add('show');
+            setTimeout(() => b.classList.remove('show'), 3500);
+        }
+
+        /* ── Confetti ── */
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animId = null;
+
+        const COLORS = ['#2196F3', '#FF9800', '#9C27B0', '#43a047', '#e91e63', '#ffeb3b', '#00bcd4'];
+
+        function launchConfetti() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+
+            for (let i = 0; i < 160; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: -10 - Math.random() * 200,
+                    w: 7 + Math.random() * 8,
+                    h: 4 + Math.random() * 5,
+                    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+                    angle: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 0.2,
+                    vx: (Math.random() - 0.5) * 3,
+                    vy: 2.5 + Math.random() * 3,
+                    opacity: 1
+                });
+            }
+
+            if (animId) cancelAnimationFrame(animId);
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let alive = false;
+
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.07;
+                p.angle += p.spin;
+                if (p.y < canvas.height + 20) {
+                    alive = true;
+                    ctx.save();
+                    ctx.globalAlpha = p.opacity;
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.angle);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                }
+            });
+
+            if (alive) {
+                animId = requestAnimationFrame(animateConfetti);
+            } else {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+    </script>
+</body>
+
+</html>
